@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4fbf6;
+  --foreground: #0c2b1d;
+  --card: #ffffff;
+  --card-foreground: #0c2b1d;
+  --muted: #e3f4e8;
+  --muted-foreground: #3f6b52;
+  --border: #c6e7d2;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --accent: #65a30d;
+  --input: #a7d8bb;
+  --ring: #059669;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #071a12;
+  --foreground: #dcf5e6;
+  --card: #0d2a1e;
+  --card-foreground: #dcf5e6;
+  --muted: #123527;
+  --muted-foreground: #9fd3b4;
+  --border: #1d4a34;
+  --primary: #10b981;
+  --primary-foreground: #04241a;
+  --accent: #a3e635;
+  --input: #1d4a34;
+  --ring: #34d399;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.hero-gradient {
+  background: linear-gradient(120deg, #064e3b 0%, #059669 55%, #65a30d 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #059669, #65a30d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
