@@ -5,10 +5,10 @@ track it from approval to recycling, pay the collection fee online, and see
 exactly how much of their waste was recycled. Built for Assignment 10
 (CAT 0014) with three roles: **Admin**, **Operator** and **Customer**.
 
-- **Live client:** _placeholder — add Vercel URL after deployment_
-- **Live server:** _placeholder — add Render URL after deployment_
-- **Client repo:** https://github.com/mehedy83/EcoCollect-client _(placeholder)_
-- **Server repo:** https://github.com/mehedy83/EcoCollect-server _(placeholder)_
+- **Live client:** https://ecocollect.mmhs.vercel.app
+- **Live server:** https://ecocollect-server-jjh0.onrender.com
+- **Client repo:** https://github.com/mehedy83/EcoCollect-client
+- **Server repo:** https://github.com/mehedy83/EcoCollect-server
 
 ## Features
 
@@ -121,12 +121,11 @@ Names only — never commit real values. See `.env.example`.
 
 ## Demo credentials
 
-> Fill in after seeding/deployment. Do not commit real passwords to the repo;
-> share demo credentials with the submission form instead.
+> The admin password is shared with the submission form, not committed here.
 
-- **Admin:** `admin@ecocollect.com.bd` / _(set during server setup)_
-- **Operator:** `operator@ecocollect.com.bd` / _(set by admin)_
-- **Customer:** `customer@ecocollect.com.bd` / _(set during seed)_
+- **Admin:** `admin@ecocollect.com` / _(see submission form)_
+- **Operator:** `operator@ecocollect.demo` / `Operator123`
+- **Customer:** `customer@ecocollect.demo` / `Customer123`
 
 ## Challenges faced
 
