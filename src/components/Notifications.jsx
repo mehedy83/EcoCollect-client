@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { Bell, CheckCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { useSession } from "@/lib/auth-client";
 import { cn, formatDateTime, pickList } from "@/lib/utils";
 
 export default function NotificationsBell() {
@@ -14,6 +15,8 @@ export default function NotificationsBell() {
   const [loading, setLoading] = useState(false);
   const ref = useRef(null);
   const router = useRouter();
+  const { data: session } = useSession();
+  const role = session?.user?.role || "customer";
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -58,7 +61,15 @@ export default function NotificationsBell() {
 
   const openItem = (n) => {
     markRead(n);
-    const link = n.link || (n.requestId ? `/dashboard/requests/${n.requestId}` : null);
+    // Route to the request page for the viewer's own role; sending an
+    // admin/operator to the customer route bounces them to /access-denied.
+    const base =
+      role === "admin"
+        ? "/admin/requests"
+        : role === "operator"
+          ? "/operator/requests"
+          : "/dashboard/requests";
+    const link = n.link || (n.requestId ? `${base}/${n.requestId}` : null);
     if (link) {
       setOpen(false);
       router.push(link);
